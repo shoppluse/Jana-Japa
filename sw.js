@@ -1,12 +1,12 @@
 // sw.js
-const CACHE_NAME = "japa-marathon-v7";
+const CACHE_NAME = "japa-marathon-v13";
 const ASSETS = [
   "./",
   "./index.html",
   "./album.html",
   "./community.html",
-  "./style.css",
-  "./app.js",
+  "./style.css?v=13",
+  "./app.js?v=13",
   "./firebase-config.js",
   "./manifest.json",
   "./icon-512.png",
@@ -32,6 +32,12 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request, { cache: "no-store" })
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });
