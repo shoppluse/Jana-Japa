@@ -25,7 +25,19 @@ const START_DATE = "2026-11-15"; // YYYY-MM-DD
 const END_DATE   = "2027-01-31"; // YYYY-MM-DD
 const TARGET_COUNT = 20000;
 const TEAMS = ["A", "B", "C", "D", "E", "F"];
+const TEAM_NAMES = {
+  A: "Srila Baladeva Vidyabhushan",
+  B: "Jaladuta K",
+  C: "Sri Radha Damodara",
+  D: "Srila Prabhupada Yuvasena",
+  E: "Jaladuta C",
+  F: "Team F"
+};
 const BOOK_TYPES = ["S", "M", "B", "MB"];
+
+function getTeamName(teamKey) {
+  return TEAM_NAMES[teamKey] || `Team ${teamKey}`;
+}
 
 function getTodayKey() {
   const now = new Date();
@@ -73,6 +85,7 @@ if (totalCountEl) {
       const teamData = data[team] || {};
       const teamTotal = Number(teamData.total || 0);
       const teamToday = Number((teamData.daily && teamData.daily[todayKey]) || 0);
+      const displayName = getTeamName(team);
 
       grandTotal += teamTotal;
       todayTotal += teamToday;
@@ -93,7 +106,7 @@ if (totalCountEl) {
       card.innerHTML = `
         <div class="team-japa-side">
           <div class="team-title-row">
-            <span class="team-name">Team ${team}</span>
+            <span class="team-name">${displayName}</span>
             <span class="team-today">+${teamToday} today</span>
           </div>
           <div class="team-total">${teamTotal.toLocaleString()}</div>
@@ -179,7 +192,7 @@ if (totalCountEl) {
       await update(dbRef(db), updates);
       modal.classList.add("hidden");
       amountInput.value = 1;
-      showToast(`+${count} Japa added to Team ${selectedTeam}!`);
+      showToast(`+${count} Japa added to ${getTeamName(selectedTeam)}!`);
     } catch (err) {
       alert("Error updating count: " + err.message);
     }
@@ -236,7 +249,7 @@ if (totalCountEl) {
       await update(dbRef(db), updates);
       bookModal.classList.add("hidden");
       bookAmountInput.value = 1;
-      showToast(`+${qty} ${selectedBookType} book(s) added to Team ${selectedBookTeam}!`);
+      showToast(`+${qty} ${selectedBookType} book(s) added to ${getTeamName(selectedBookTeam)}!`);
     } catch (err) {
       alert("Error updating books: " + err.message);
     }
@@ -290,7 +303,7 @@ if (albumGrid) {
 
     lightboxImg.src = item.imageUrl;
     lightboxCounter.textContent = `${currentIndex + 1} / ${albumEntries.length}`;
-    infoTeam.textContent = `Team ${item.team}`;
+    infoTeam.textContent = getTeamName(item.team);
     infoDate.textContent = formatDate(item.timestamp);
     infoTime.textContent = formatTime(item.timestamp);
   }
@@ -403,13 +416,14 @@ if (albumGrid) {
     albumEntries = Object.values(data).sort((a, b) => b.timestamp - a.timestamp);
     albumEntries.forEach((item, idx) => {
       const timeStr = formatTime(item.timestamp);
+      const displayName = getTeamName(item.team);
 
       const card = document.createElement("div");
       card.className = "photo-card";
       card.innerHTML = `
-        <img src="${item.imageUrl}" alt="Team ${item.team} chanting" loading="lazy" />
+        <img src="${item.imageUrl}" alt="${displayName} chanting" loading="lazy" />
         <div class="photo-meta">
-          <span class="photo-team">Team ${item.team}</span>
+          <span class="photo-team">${displayName}</span>
           <span>${timeStr}</span>
         </div>
       `;
