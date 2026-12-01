@@ -27,10 +27,10 @@ const TARGET_COUNT = 20000;
 const TEAMS = ["A", "B", "C", "D", "E", "F"];
 const TEAM_NAMES = {
   A: "Srila Baladeva Vidyabhushan",
-  B: "Jaladuta K",
+  B: "Jaladuta",
   C: "Sri Radha Damodara",
   D: "Srila Prabhupada Yuvasena",
-  E: "Jaladuta C",
+  E: " Jatayu",
   F: "Team F"
 };
 const BOOK_TYPES = ["S", "M", "B", "MB"];
